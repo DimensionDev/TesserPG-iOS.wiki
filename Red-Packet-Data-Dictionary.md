@@ -39,7 +39,7 @@
 |expired|refund_pending|   |
 |empty|   |[END]|
 |refund_pending|refunded, claimed, expired|   |
-|rerunded|   |[END]|
+|refunded|   |[END]|
 
 Note:
 The refund action precondition is the red packet `expired`. The `expired` status could guess from `block_creation_time` and `duration`.
