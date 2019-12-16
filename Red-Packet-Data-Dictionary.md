@@ -29,8 +29,8 @@
 |pending|fail, normal|   |
 |fail|   |   |fail to send|
 |normal|claim_pending, expired, empty|   |
-|incoming|*same as normal*|   |
-|claim_pending|normal/incoming, claimed, expired, empty|
+|incoming|claim_pending, expired, empty|   |
+|claim_pending|normal, incoming, claimed, expired, empty|
 |claimed|
 |expired|
 |empty|
