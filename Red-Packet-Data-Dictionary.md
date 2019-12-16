@@ -19,21 +19,30 @@
 |send_message|String|Yes|One line message. Trim and replace inline break with space|
 |is_sent_from_me|Bool|   |`false` if is received red packet|
 |last_share_time|Date|   |Last in-app share action time|
+|claim_address|String|   |Address for the wallet to `claim`|
+|claim_transaction_hash|String|   |`claim` transaction hash|
+|claim_amount|BigUInt|   |Read from `claim` result|
+|refund_transaction_hash|String|   |   |
+|refund_amount|BigUInt|   |   |
 |status|`RedPacketStatus`|   |Red packet status machine marker. See `RedPacketStatus` below|
-
 
 ### RedPacketStatus
 |Status Name|Next Available Status|Note|
 |---|---|---|
-|initial|pending, fail|   |
-|pending|fail, normal|   |
-|fail|   |   |fail to send|
+|initial|pending, fail|Red packet ready to send|
+|pending|fail, normal|After read `create` transaction hash|
+|fail|   |Fail to send. [END]|
 |normal|claim_pending, expired, empty|   |
 |incoming|claim_pending, expired, empty|   |
-|claim_pending|normal, incoming, claimed, expired, empty|
-|claimed|
-|expired|
-|empty|
+|claim_pending|normal, incoming, claimed, expired, empty|After read `claim` transaction hash|
+|claimed|refund_pending, empty|After read `claim` success result|
+|expired|refund_pending|   |
+|empty|   |[END]|
+|refund_pending|refunded, claimed, expired|   |
+|rerunded|   |[END]|
+
+Note:
+The refund action precondition is the red packet `expired`. The `expired` status could guess from `block_creation_time` and `duration`.
 
 ### raw_payload
 JSON encode payload
@@ -61,3 +70,4 @@ JSON encode payload
 |---|---|---|
 |2019-12-16|Initial commit|CMK, Tlaster, yisiliu|
 |2019-12-16|Rename `ifrandom` to `is_random`|Tlaster|
+|2019-12-16|Add missing refund status. Add claim and refund data entry|CMK, Tlaster, neruthes|
