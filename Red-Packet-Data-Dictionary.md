@@ -1,9 +1,9 @@
 |Name|Type|Required|Note|
 |---|---|---|---|
 |id|String|Yes|UUID PRIMARY KEY|
-|aes_version|UInt8|Yes|   |
+|aes_version|UInt8|Yes|Start from 1|
 |contract_version|UInt8|Yes|   |
-|contract_address|String|Yes|   |
+|contract_address|String|Yes|Start from 1|
 |uuids|[String]|Yes|   |
 |is_random|Bool|Yes|`true` if 'Random Mode'. `false` if 'Average Mode'|
 |create_nonce|Int|   |`create` transaction nonce when send|
