@@ -17,7 +17,6 @@
 |sender_name|String|Yes|   |
 |send_total|BigUInt|Yes|Red packet total value in Wei|
 |send_message|String|Yes|One line message. Trim and replace inline break with space|
-|is_sent_from_me|Bool|   |`false` if is received red packet|
 |last_share_time|Date|   |Last in-app share action time|
 |claim_address|String|   |Address for the wallet to `claim`|
 |claim_transaction_hash|String|   |`claim` transaction hash|
@@ -70,4 +69,4 @@ JSON encode payload
 |---|---|---|
 |2019-12-16|Initial commit|CMK, Tlaster, yisiliu|
 |2019-12-16|Rename `ifrandom` to `is_random`|Tlaster|
-|2019-12-16|Add missing refund status. Add claim and refund data entry|CMK, Tlaster, neruthes|
+|2019-12-16|Add missing refund status. Add claim and refund data entry. Remove `is_sent_from_me` entry|CMK, Tlaster, neruthes|
