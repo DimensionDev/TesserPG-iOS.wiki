@@ -23,7 +23,7 @@
 |claim_amount|BigUInt|   |Read from `claim` result|
 |refund_transaction_hash|String|   |   |
 |refund_amount|BigUInt|   |   |
-|status|`RedPacketStatus`|   |Red packet status machine marker. See `RedPacketStatus` below|
+|status|`RedPacketStatus`|Yes|Red packet status machine marker. See `RedPacketStatus` below|
 
 ### RedPacketStatus
 |Status Name|Next Available Status|Note|
@@ -70,3 +70,4 @@ JSON encode payload
 |2019-12-16|Initial commit|CMK, Tlaster, yisiliu|
 |2019-12-16|Rename `ifrandom` to `is_random`|Tlaster|
 |2019-12-16|Add missing refund status. Add claim and refund data entry. Remove `is_sent_from_me` entry|CMK, Tlaster, neruthes|
+|2019-12-17|Set `status` required to Yes|CMK|
