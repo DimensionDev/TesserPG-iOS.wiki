@@ -71,4 +71,4 @@ JSON encode payload
 |2019-12-16|Rename `ifrandom` to `is_random`|Tlaster|
 |2019-12-16|Add missing refund status. Add claim and refund data entry. Remove `is_sent_from_me` entry|CMK, Tlaster, neruthes|
 |2019-12-17|Set `status` required to Yes|CMK|
-|2019-12-18|Add not empty string requirement for `sender_name`|CMK|
+|2019-12-19|Add not empty string requirement for `sender_name`|CMK|
