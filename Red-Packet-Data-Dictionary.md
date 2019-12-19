@@ -14,9 +14,9 @@
 |raw_payload|String|   |JSON payload. See `raw_payload` below|
 |enc_payload|String|   |   |
 |sender_address|String|Yes|Red packet sender address|
-|sender_name|String|Yes|   |
+|sender_name|String|Yes|Trimmed not empty single line string. Max 30 chars|
 |send_total|BigUInt|Yes|Red packet total value in Wei|
-|send_message|String|Yes|One line message. Trim and replace inline break with space|
+|send_message|String|Yes|Trimmed not empty single line string. Max 140 chars. Replace inline break with space|
 |last_share_time|Date|   |Last in-app share action time|
 |claim_address|String|   |Address for the wallet to `claim`|
 |claim_transaction_hash|String|   |`claim` transaction hash|
@@ -71,3 +71,4 @@ JSON encode payload
 |2019-12-16|Rename `ifrandom` to `is_random`|Tlaster|
 |2019-12-16|Add missing refund status. Add claim and refund data entry. Remove `is_sent_from_me` entry|CMK, Tlaster, neruthes|
 |2019-12-17|Set `status` required to Yes|CMK|
+|2019-12-18|Add not empty string requirement for `sender_name`|CMK|
