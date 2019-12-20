@@ -48,6 +48,7 @@ JSON encode payload
 
 |Name|Type|Required|Note|
 |---|---|---|---|
+|contract_version|UInt8|Yes|Start from 1|
 |contract_address|String|Yes|   |
 |rpid|String|Yes|Same to `red_packet_id`|
 |passwords|[String]|Yes|Same to `uuids`|
@@ -73,3 +74,4 @@ JSON encode payload
 |2019-12-17|Set `status` required to Yes|CMK|
 |2019-12-19|Add not empty string requirement for `sender_name`|CMK|
 |2019-12-19|Add allow empty string requirement for `send_message`|CMK|
+|2019-12-19|Add `contract_version` field to raw_payload|CMK, Tlaster |
