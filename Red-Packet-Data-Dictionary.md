@@ -65,6 +65,16 @@ JSON encode payload
 |name|String|Yes|Same to `sender_name`|
 |message|String|Yes|Same to `send_message`|
 
+
+### enc_payload
+```
+---Begin Smart Text---
+Claim this red packet with tessercube.com
+
+<enc_payload>
+---End Smart Text---
+```
+
 ## Changelog
 |Date|Reason|Authror|
 |---|---|---|
@@ -76,3 +86,4 @@ JSON encode payload
 |2019-12-19|Add allow empty string requirement for `send_message`|CMK|
 |2019-12-20|Add `contract_version` field to raw_payload|CMK, Tlaster|
 |2019-12-23|Change `total` field type in raw_payload to `String` type|CMK, Tlaster|
+|2019-12-24|Add `enc_payload` section|CMK, yisiliu|
