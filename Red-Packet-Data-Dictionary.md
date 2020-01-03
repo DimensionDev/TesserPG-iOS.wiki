@@ -1,3 +1,6 @@
+# Database Dictionary
+## RedPacket
+
 |Name|Type|Required|Note|
 |---|---|---|---|
 |id|String|Yes|UUID PRIMARY KEY|
@@ -24,8 +27,45 @@
 |refund_transaction_hash|String|   |   |
 |refund_amount|BigUInt|   |   |
 |status|`RedPacketStatus`|Yes|Red packet status machine marker. See `RedPacketStatus` below|
+|network|`RedPacketNetwork`|Yes|web3 network tag enum. `Mainnet` or `Rinkeby`|
+|token_type|`RedPacketTokenType`|Yes|token type tag for red packet. `eth` or `erc20`|
+|erc20_token|`ERC20Token`|   |ERC20Token object if erc20 token type|
+|erc20_approve_transaction_hash|String|   |ERC20 approve transaction hash|
 
-### RedPacketStatus
+## Wallet
+
+|Name|Type|Required|Note|
+|---|---|---|---|
+|id|String|Yes|UUID PRIMARY KEY|
+|address|String|Yes|ethereum hex address|
+|name|String|Yes|User define wallet name. Default `address.prefix(6)`|
+|eth_balance|BigUInt|   |Wallet ethereum balance|
+
+## ERC20Token
+
+|Name|Type|Required|Note|
+|---|---|---|---|
+|id|String|Yes|same to address|
+|address|String|Yes|token address|
+|name|String|Yes|token name|
+|decimal|UInt|Yes|token decimal|
+|symbol|String|Yes|token symbol|
+|is_user_defind|Bool|Yes|Yes if user added token|
+|deleted_at|Date|   |Delete time for soft delete|
+
+## WalletToken
+
+|Name|Type|Required|Note|
+|---|---|---|---|
+|id|String|Yes|UUID PRIMARY KEY|
+|wallet_id|String|Yes|Wallet id|
+|token_id|String|Yes|ERC20Token id|
+|index|Int|Yes|token order index on wallet_id. From 0 to N|
+|token_balance|BigUInt|   |Wallet token balance|
+
+# FSM
+
+## RedPacketStatus
 |Status Name|Next Available Status|Note|
 |---|---|---|
 |initial|pending, fail|Red packet ready to send|
@@ -33,15 +73,17 @@
 |fail|   |Fail to send. [END]|
 |normal|claim_pending, expired, empty|   |
 |incoming|claim_pending, expired, empty|   |
-|claim_pending|normal, incoming, claimed, expired, empty|After read `claim` transaction hash|
-|claimed|refund_pending, empty|After read `claim` success result|
+|claim_pending|normal, incoming, claimed|After read `claim` transaction hash|
+|claimed|refund_pending, expired|After read `claim` success result|
 |expired|refund_pending|   |
 |empty|   |[END]|
-|refund_pending|refunded, claimed, expired|   |
+|refund_pending|expired|   |
 |refunded|   |[END]|
 
 Note:
-The refund action precondition is the red packet `expired`. The `expired` status could guess from `block_creation_time` and `duration`.
+The refund action precondition is the red packet `expired`. The `expired` status could read from `check_available`
+
+# JSON payload
 
 ### raw_payload
 JSON encode payload
@@ -57,6 +99,9 @@ JSON encode payload
 |total|String|Yse|BigUInt string. Same to `send_total`|
 |creation_time|Number|Yes|UInt64. Same to `block_creation_time`|
 |duration|Number|Yes|UInt64. Same to `duration`|
+|network|`RedPacketNetwork`|   |Set when not `Mainnet`|
+|token_type|`RedPacketTokenType`|Yes|   |
+|token|`ERC20Token`|   |See `ERC20Token` below|
 
 ### Sender
 |Name|Type|Required|Note|
@@ -65,6 +110,13 @@ JSON encode payload
 |name|String|Yes|Same to `sender_name`|
 |message|String|Yes|Same to `send_message`|
 
+### ERC20Token
+|Name|Type|Required|Note|
+|---|---|---|---|
+|address|String|Yes|   |
+|name|String|Yes|   |
+|decimal|UInt|Yes|   |
+|symbol|String|Yes|   |
 
 ### enc_payload
 ```
@@ -87,3 +139,4 @@ Claim this red packet with tessercube.com
 |2019-12-20|Add `contract_version` field to raw_payload|CMK, Tlaster|
 |2019-12-23|Change `total` field type in raw_payload to `String` type|CMK, Tlaster|
 |2019-12-24|Add `enc_payload` section|CMK, yisiliu|
+|2020-01-03|Add ERC20 token define. Update `RedPacket`, `RedPacketStatus`, `raw_payload` define.|CMK, Tlaster|
