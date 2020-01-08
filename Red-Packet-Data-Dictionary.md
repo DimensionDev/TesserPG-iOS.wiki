@@ -27,7 +27,7 @@
 |refund_transaction_hash|String|   |   |
 |refund_amount|BigUInt|   |   |
 |status|`RedPacketStatus`|Yes|Red packet status machine marker. See `RedPacketStatus` below|
-|network|`RedPacketNetwork`|Yes|web3 network tag enum. `Mainnet` or `Rinkeby`|
+|network|`EthereumNetwork`|Yes|web3 network tag enum. `Mainnet` or `Rinkeby`|
 |token_type|`RedPacketTokenType`|Yes|token type tag for red packet. `eth` or `erc20`|
 |erc20_token|`ERC20Token`|   |ERC20Token object if erc20 token type|
 |erc20_approve_transaction_hash|String|   |ERC20 approve transaction hash|
@@ -50,6 +50,7 @@
 |name|String|Yes|token name|
 |decimal|UInt|Yes|token decimal|
 |symbol|String|Yes|token symbol|
+|network|EthereumNetwork| |
 |is_user_defind|Bool|Yes|Yes if user added token|
 |deleted_at|Date|   |Delete time for soft delete|
 
@@ -99,7 +100,7 @@ JSON encode payload
 |total|String|Yse|BigUInt string. Same to `send_total`|
 |creation_time|Number|Yes|UInt64. Same to `block_creation_time`|
 |duration|Number|Yes|UInt64. Same to `duration`|
-|network|`RedPacketNetwork`|   |Set when not `Mainnet`|
+|network|`EthereumNetwork`|   |Set when not `Mainnet`|
 |token_type|`RedPacketTokenType`|Yes|   |
 |token|`ERC20Token`|   |See `ERC20Token` below|
 
@@ -140,3 +141,4 @@ Claim this red packet with tessercube.com
 |2019-12-23|Change `total` field type in raw_payload to `String` type|CMK, Tlaster|
 |2019-12-24|Add `enc_payload` section|CMK, yisiliu|
 |2020-01-03|Add ERC20 token define. Update `RedPacket`, `RedPacketStatus`, `raw_payload` define.|CMK, Tlaster|
+|2020-01-08|Rename `RedPacketNetwork`to `EthereumNetwork`. Add it into `ERC20Token`|CMK, Tlaster|
