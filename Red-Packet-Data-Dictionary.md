@@ -50,7 +50,7 @@
 |name|String|Yes|token name|
 |decimal|UInt|Yes|token decimal|
 |symbol|String|Yes|token symbol|
-|network|EthereumNetwork| |
+|network|EthereumNetwork|Yes|   |
 |is_user_defind|Bool|Yes|Yes if user added token|
 |deleted_at|Date|   |Delete time for soft delete|
 
