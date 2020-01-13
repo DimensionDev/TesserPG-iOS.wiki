@@ -30,6 +30,7 @@
 |network|`EthereumNetwork`|Yes|web3 network tag enum. `Mainnet` or `Rinkeby`|
 |token_type|`RedPacketTokenType`|Yes|token type tag for red packet. `eth` or `erc20`|
 |erc20_token|`ERC20Token`|   |ERC20Token object if erc20 token type|
+|erc20_approve_transaction_nonce|Int|   |ERC20 approve transaction nonce|
 |erc20_approve_transaction_hash|String|   |ERC20 approve transaction hash|
 
 ## Wallet
@@ -142,3 +143,4 @@ Claim this red packet with tessercube.com
 |2019-12-24|Add `enc_payload` section|CMK, yisiliu|
 |2020-01-03|Add ERC20 token define. Update `RedPacket`, `RedPacketStatus`, `raw_payload` define.|CMK, Tlaster|
 |2020-01-08|Rename `RedPacketNetwork`to `EthereumNetwork`. Add it into `ERC20Token`|CMK, Tlaster|
+|2020-01-13|Add `erc20_approve_transaction_nonce` in RedPacket|CMK, Tlaster|
