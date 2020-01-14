@@ -18,7 +18,7 @@
 |enc_payload|String|   |   |
 |sender_address|String|Yes|Red packet sender address|
 |sender_name|String|Yes|Trimmed not empty single line string. Max 30 chars|
-|send_total|BigUInt|Yes|Red packet total value in Wei|
+|send_total|BigUInt|Yes|Red packet total value in Wei if ETH. In minimal unit if ERC20 token|
 |send_message|String|Yes|Trimmed single line string. Allow empty input. Max 140 chars. Replace inline break with space|
 |last_share_time|Date|   |Last in-app share action time|
 |claim_address|String|   |Address for the wallet to `claim`|
