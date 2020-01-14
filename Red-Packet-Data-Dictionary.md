@@ -102,7 +102,7 @@ JSON encode payload
 |total|String|Yse|BigUInt string. Same to `send_total`|
 |creation_time|Number|Yes|UInt64. Same to `block_creation_time`|
 |duration|Number|Yes|UInt64. Same to `duration`|
-|network|`EthereumNetwork`|   |Set when not `Mainnet`|
+|network|`EthereumNetwork`|   |String Value. Set when not `Mainnet`|
 |token_type|`RedPacketTokenType`|Yes|   |
 |token|`ERC20Token`|   |See `ERC20Token` below|
 
