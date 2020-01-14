@@ -50,7 +50,7 @@
 |id|String|Yes|same to address|
 |address|String|Yes|token address|
 |name|String|Yes|token name|
-|decimal|UInt|Yes|token decimal|
+|decimals|UInt|Yes|token decimals|
 |symbol|String|Yes|token symbol|
 |network|EthereumNetwork|Yes|   |
 |is_user_defind|Bool|Yes|Yes if user added token|
@@ -146,4 +146,4 @@ Claim this red packet with tessercube.com
 |2020-01-08|Rename `RedPacketNetwork`to `EthereumNetwork`. Add it into `ERC20Token`|CMK, Tlaster|
 |2020-01-13|Add `erc20_approve_transaction_nonce` in RedPacket|CMK, Tlaster|
 |2020-01-13|Add `erc20_approve_value` in RedPacket|CMK, Tlaster|
-|2020-01-14|Add missing 's' for ERC20Token `dicimals` property|CMK, Tlaster|
+|2020-01-14|Add missing 's' for `dicimals` property|CMK, Tlaster|
