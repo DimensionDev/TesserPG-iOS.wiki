@@ -118,7 +118,7 @@ JSON encode payload
 |---|---|---|---|
 |address|String|Yes|   |
 |name|String|Yes|   |
-|decimal|UInt|Yes|   |
+|decimals|UInt|Yes|   |
 |symbol|String|Yes|   |
 
 ### enc_payload
