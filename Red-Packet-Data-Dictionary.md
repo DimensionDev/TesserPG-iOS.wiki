@@ -12,7 +12,7 @@
 |create_nonce|Int|   |`create` transaction nonce when send|
 |create_transaction_hash|String|   |`create` transaction hash|
 |block_creation_time|UInt64|   |Read from `create` transaction result|
-|duration|UInt64|Yes|Available time after `block_creation_time`. In seconds|
+|duration|UInt64|Yes|Available time after `block_creation_time`. In seconds. Default 86400 (24hrs)|
 |red_packet_id|String|   |Read from `create` transaction result|
 |raw_payload|String|   |JSON payload. See `raw_payload` below|
 |enc_payload|String|   |   |
