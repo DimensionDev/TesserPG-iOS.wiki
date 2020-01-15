@@ -86,6 +86,23 @@
 Note:
 The refund action precondition is the red packet `expired`. The `expired` status could read from `check_available`
 
+|Status / Action|A(approve)|A(create)|A(claim)|A(check_receipt)|A(check_availability)|A(refund)|
+|---|---|---|---|---|---|---|
+|S(initial)|S(pending)|S(pending)| | | | |
+|S(pending)| | | |create success -> S(normal)<br/>failure -> S(fail)| | | 
+|S(fail)|-|-|-|-|-|-|
+|S(normal)| | |S(claim_pending)| |expired -> S(expired)<br/>empty -> S(empty)| |
+|S(incoming)| | |S(claim_pending)| |expired -> S(expired)<br/>empty -> S(empty)| |
+|S(claim_pending)| | | | |success -> S(claimed)<br/>failure -> S(normal) or S(incoming)| |
+|S(claimed)| | | | |expired -> S(expired)<br/>empty -> S(empty)
+|S(expired)| | | | | |S(refund_pending)|
+|S(empty)|-|-|-|-|-|-|
+|S(refund_pending)| | | | |success -> S(refunded)<br/>failure -> S(expired)| |
+|S(refunded)|-|-|-|-|-|-|
+
+P.S.
+The action is successful and transfers to the next state if no notes.
+
 # JSON payload
 
 ### raw_payload
@@ -147,3 +164,4 @@ Claim this red packet with tessercube.com
 |2020-01-13|Add `erc20_approve_transaction_nonce` in RedPacket|CMK, Tlaster|
 |2020-01-13|Add `erc20_approve_value` in RedPacket|CMK, Tlaster|
 |2020-01-14|Add missing 's' for `dicimals` property|CMK, Tlaster|
+|2020-01-15|Add state/action table for FSM|CMK|
