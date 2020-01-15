@@ -71,11 +71,11 @@
 ## RedPacketStatus
 |Status Name|Next Available Status|Note|
 |---|---|---|
-|initial|pending, fail|Red packet ready to send|
+|initial [START]|pending, fail|Red packet ready to send|
 |pending|fail, normal|After read `create` transaction hash|
 |fail|   |Fail to send. [END]|
 |normal|claim_pending, expired, empty|   |
-|incoming|claim_pending, expired, empty|   |
+|incoming [START]|claim_pending, expired, empty|   |
 |claim_pending|normal, incoming, claimed|After read `claim` transaction hash|
 |claimed|refund_pending, expired|After read `claim` success result|
 |expired|refund_pending|   |
