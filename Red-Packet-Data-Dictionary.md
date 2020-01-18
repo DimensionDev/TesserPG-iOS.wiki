@@ -42,7 +42,8 @@
 |id|String|Yes|UUID PRIMARY KEY|
 |address|String|Yes|ethereum hex address|
 |name|String|Yes|User define wallet name. Default `address.prefix(6)`|
-|eth_balance|BigUInt|   |Wallet ethereum balance|
+|eth_balance|BigUInt|   |Wallet ethereum balance on Mainnet|
+|eth_rinkeby_balance|BigUInt|   |Wallet ethereum balance on Rinkeby|
 
 ## ERC20Token
 
@@ -167,3 +168,4 @@ Claim this red packet with tessercube.com
 |2020-01-14|Add missing 's' for `dicimals` property|CMK, Tlaster|
 |2020-01-15|Add state/action table for FSM|CMK|
 |2020-01-17|Add `received_time` into `RedPacket`|CMK, Tlaster|
+|2020-01-18|Add `eth_rinkeby_balance` into `Wallet`|CMK, Tlaster|
