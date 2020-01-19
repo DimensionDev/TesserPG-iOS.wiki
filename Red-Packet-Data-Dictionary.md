@@ -7,7 +7,7 @@
 |aes_version|UInt8|Yes|Start from 1|
 |contract_version|UInt8|Yes|Start from 1|
 |contract_address|String|Yes|   |
-|uuids|[String]|Yes|   |
+|password|String|Yes|   |
 |is_random|Bool|Yes|`true` if 'Random Mode'. `false` if 'Average Mode'|
 |create_nonce|Int|   |`create` transaction nonce when send|
 |create_transaction_hash|String|   |`create` transaction hash|
@@ -34,6 +34,7 @@
 |erc20_approve_transaction_hash|String|   |ERC20 approve transaction hash|
 |erc20_approve_value|BigUInt|   |ERC20 approve transaction event value|
 |received_time|Date|   |incoming red packet time|
+|shares|Int|Yes|Number of red packet shares|
 
 ## Wallet
 
@@ -172,4 +173,4 @@ Claim this red packet with tessercube.com
 |2020-01-17|Add `received_time` into `RedPacket`|CMK, Tlaster|
 |2020-01-18|Add `eth_rinkeby_balance` into `Wallet`|CMK, Tlaster|
 |2020-01-19|Add `eth_ropsten_balance` into `Wallet`|CMK, Tlaster|
-|2020-01-19|Add `shares` and change `password` in `raw_payload`|CMK, Tlaster|
+|2020-01-19|Add `shares` and change `password` in `raw_payload` and `RedPacket`|CMK, Tlaster|
