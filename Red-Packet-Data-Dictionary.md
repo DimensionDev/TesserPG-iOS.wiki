@@ -116,7 +116,7 @@ JSON encode payload
 |contract_version|UInt8|Yes|Start from 1|
 |contract_address|String|Yes|   |
 |rpid|String|Yes|Same to `red_packet_id`|
-|passwords|[String]|Yes|Same to `uuids`|
+|password|String|Yes|Password|
 |sender|Sender|Yes|See `Sender` below|
 |is_random|Bool|Yes|Same to `is_random `|
 |total|String|Yse|BigUInt string. Same to `send_total`|
@@ -125,6 +125,7 @@ JSON encode payload
 |network|`EthereumNetwork`|   |String Value. Set when not `Mainnet`|
 |token_type|`RedPacketTokenType`|Yes|   |
 |token|`ERC20Token`|   |See `ERC20Token` below|
+|shares|Int|Yes|Number of red packet shares|
 
 ### Sender
 |Name|Type|Required|Note|
@@ -171,3 +172,4 @@ Claim this red packet with tessercube.com
 |2020-01-17|Add `received_time` into `RedPacket`|CMK, Tlaster|
 |2020-01-18|Add `eth_rinkeby_balance` into `Wallet`|CMK, Tlaster|
 |2020-01-19|Add `eth_ropsten_balance` into `Wallet`|CMK, Tlaster|
+|2020-01-19|Add `shares` and change `password` in `raw_payload`|CMK, Tlaster|
